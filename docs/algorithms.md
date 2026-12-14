@@ -1,0 +1,4 @@
+# Algorithms and tradeoffs
+Next-line assumes sequential locality. PC stride stores tagged last line, signed stride and confidence in a direct-mapped table. Negative strides are supported. Adaptive stride changes degree and distance at 128-access boundaries using useful, late, unused and occupancy feedback.
+Standalone Python Markov learns last successor per line; delta correlation learns next delta from two previous deltas; spatial learns region footprints; simplified best-offset scores recent request matches. These are educational approximations, not reproductions of published implementations. They are not yet integrated into policy selection.
+Research inspiration: Jouppi (1990), Joseph and Grunwald (1997), Srinath et al. (2007), Michaud (2016). A fair comparison needs equal storage budgets, warmup, identical traces and measured bandwidth/timing.

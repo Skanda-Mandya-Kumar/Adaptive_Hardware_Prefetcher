@@ -1,0 +1,12 @@
+name: Model tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure
+      - run: python3 -m unittest discover -s python -v
+      - run: python3 python/evaluate.py --count 300 > /tmp/results.csv && python3 python/visualize.py /tmp/results.csv > /tmp/results.svg
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - run: iverilog -g2012 -s tb_stride -o /tmp/stride rtl/stride_prefetcher.sv rtl/tb_stride.sv && vvp /tmp/stride

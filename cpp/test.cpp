@@ -1,0 +1,2 @@
+#include "simulator.hpp"
+int main(){Cache c(1,2);c.fill(1,false);c.fill(2,true);auto ev=c.fill(3,false);if(!ev||ev->first!=2)return 1;Stride p;p.observe(4,8);p.observe(4,6);if(p.observe(4,4)!=std::vector<Line>{2,0})return 2;Memory m(10,2,2,1);if(m.request(1,0,true)!=12||m.request(2,0,true)||m.request(2,0,false)!=14)return 3;auto s=simulate({{0,4,0},{1,4,0}},"none");if(s.misses!=1||s.hits!=1||s.cycles!=84)return 4;}
